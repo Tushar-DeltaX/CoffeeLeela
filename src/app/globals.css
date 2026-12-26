@@ -1,0 +1,200 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   COFFEE LEELA — EDITORIAL POSTER DESIGN SYSTEM
+   Faithfully adapted from the uploaded reference video:
+   Warm Cream canvas + Deep Wine-Espresso (#410B1F) + Punch Crimson (#E31837).
+   ========================================================================== */
+
+:root,
+[data-theme="light"] {
+  --color-bg: #f6ede3;
+  --color-bg-elevated: #efe3d5;
+  --color-surface: #fcf7f1;
+  --color-surface-alt: #eadbc9;
+  --color-wine: #410b1f;
+
+  --color-text: #410b1f;
+  --color-text-muted: #5a3338;
+  --color-text-soft: #7f5a5d;
+
+  --color-accent: #e31837;
+  --color-accent-hover: #c5122e;
+  --color-accent-ink: #fcf7f1;
+
+  --color-border: rgba(65, 11, 31, 0.14);
+  --color-border-strong: rgba(65, 11, 31, 0.36);
+  --color-overlay: rgba(26, 7, 14, 0.68);
+  --color-nav-bg: rgba(246, 237, 227, 0.94);
+
+  --shadow-soft: 0 10px 28px rgba(65, 11, 31, 0.08);
+  --shadow-medium: 0 22px 54px rgba(65, 11, 31, 0.18);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --color-bg: #170a0f;
+  --color-bg-elevated: #230d16;
+  --color-surface: #2c121c;
+  --color-surface-alt: #391624;
+  --color-wine: #410b1f;
+
+  --color-text: #f6ede3;
+  --color-text-muted: #d6c2b8;
+  --color-text-soft: #a98e86;
+
+  --color-accent: #e31837;
+  --color-accent-hover: #f22c4a;
+  --color-accent-ink: #fcf7f1;
+
+  --color-border: rgba(246, 237, 227, 0.14);
+  --color-border-strong: rgba(246, 237, 227, 0.34);
+  --color-overlay: rgba(12, 4, 7, 0.78);
+  --color-nav-bg: rgba(23, 10, 15, 0.92);
+
+  --shadow-soft: 0 12px 32px rgba(0, 0, 0, 0.36);
+  --shadow-medium: 0 24px 60px rgba(0, 0, 0, 0.54);
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-dm-sans), system-ui, sans-serif;
+    line-height: 1.55;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    transition:
+      background-color 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-accent-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Signature sharp editorial button with crimson fill wipe on hover (from video!) */
+.btn-editorial {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1.5px solid var(--color-border-strong);
+  padding: 0.78rem 1.75rem;
+  font-family: var(--font-barlow-condensed), sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text);
+  background: transparent;
+  transition:
+    color 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-editorial::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--color-accent);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-editorial:hover {
+  color: #fcf7f1;
+  border-color: var(--color-accent);
+}
+
+.btn-editorial:hover::before {
+  transform: scaleY(1);
+}
+
+.btn-editorial-light {
+  border-color: rgba(246, 237, 227, 0.55);
+  color: #f6ede3;
+}
+
+.btn-editorial-solid {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #fcf7f1;
+}
+
+.btn-editorial-solid::before {
+  background-color: var(--color-wine);
+}
+
+.btn-editorial-solid:hover {
+  border-color: var(--color-wine);
+}
+
+/* Hide scrollbars cleanly */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Smooth infinite editorial ticker */
+@keyframes tickerMove {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.ticker-track {
+  animation: tickerMove 28s linear infinite;
+  will-change: transform;
+}
+
+.group:hover .ticker-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    animation: none;
+  }
+}
